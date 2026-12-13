@@ -1226,6 +1226,17 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     var adim = Math.min(0.05, 0.7 / h.length);
     return h.map(function (c, i) { return { harf: c === " " ? " " : c, gecikme: 0.5 + i * adim }; });
   }
+  // Özet kartı: bilgisayar ana sayfasıyla aynı hesap (müşteri müşteri kg bakiyesi; artılar emanet, eksiler avans fındık; avans TL net toplam).
+  // Kuruş/gram hatası birikmesin diye yüzde birlik tam sayılarla toplanır.
+  function bakiyeToplam(liste) {
+    var e = 0, a = 0, t = 0;
+    (liste || []).forEach(function (m) {
+      var k = Math.round((m.emanetKg || 0) * 100);
+      if (k > 0) { e += k; } else { a -= k; }
+      t += Math.round((m.avansTL || 0) * 100);
+    });
+    return { emanetKg: e / 100, avansKg: a / 100, avansTL: t / 100 };
+  }
   /* SAF-BITIS */
 
   /* ---------- Özeti güvenli biçime getir ---------- */
@@ -1510,6 +1521,17 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     }
     ekle(kd, ul);
     ekle(s, kd);
+
+    // Bilgisayar ana sayfasıyla aynı hesap: kg bakiyesi müşteri müşteri; artılar emanet, eksiler avans fındık; avans TL toplamı
+    var top = bakiyeToplam(oz.musteriler);
+    var ke = el("a", "kart kart-link");
+    ke.href = "#musteriler";
+    var ul3 = el("ul", "defter");
+    satirEkle(ul3, "Emanet alınan fındık", kg(top.emanetKg), "");
+    satirEkle(ul3, "Avans verilen fındık", kg(top.avansKg), "");
+    satirEkle(ul3, "Avans verilen TL", tl(top.avansTL), "");
+    ekle(ke, ul3);
+    ekle(s, ke);
 
     var ka = el("div", "kart");
     var ul2 = el("ul", "defter");
