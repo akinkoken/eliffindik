@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- MARKA-HEAD-BASLA -->
 <title>Elif Fındık</title>
@@ -17,6 +17,7 @@ var MARKA = {
   kod: "elif",
   ad: "Elif Fındık",
   onek: "ef.",
+  yuvarlama: "elif",
   temaRenk: { acik: "#321C0F", koyu: "#140D08" },
   logoEkstre: "logo-ekstre.png",
   amblem: "logo-baslik.png",
@@ -183,8 +184,9 @@ button { cursor: pointer; }
 .ust :focus-visible, .alt :focus-visible { outline-color: var(--odak-menu); }
 
 /* Üst çubuk */
-.ust { flex: none; background: var(--menu); color: var(--menu-yazi); }
-.ust-satir { display: flex; align-items: center; gap: 16px; padding: 8px 16px; min-height: 56px; }
+/* viewport-fit=cover: ana ekran uygulamasında çentik/yuvarlak köşe payı (env) çubuğun kendi renginde kalır */
+.ust { flex: none; background: var(--menu); color: var(--menu-yazi); padding-top: env(safe-area-inset-top); }
+.ust-satir { display: flex; align-items: center; gap: 16px; padding: 8px 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); min-height: 56px; }
 .amblem { flex: none; width: 32px; height: 32px; }
 .ust h1 { font-family: var(--font-baslik); font-weight: 700; font-size: 1.25rem; color: #FFFFFF; letter-spacing: 0.01em; flex: 1; min-width: 0; }
 .ust small { display: block; font-family: var(--font-govde); font-weight: 400; font-size: 0.8125rem; color: var(--menu-soluk); letter-spacing: 0; }
@@ -238,6 +240,9 @@ main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16
 .alan { display: block; }
 .alan label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 4px; }
 .giris { display: block; width: 100%; min-height: 48px; padding: 8px 16px; background: var(--kart); color: var(--yazi); border: 1px solid var(--kutu-kenar); border-radius: 8px; }
+/* iPhone Safari tarih kutusunu kendi genişliğinde çizer; diğer .giris kutularıyla aynı genişliğe zorlanır */
+.giris[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; box-sizing: border-box; text-align: left; }
+.giris[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .giris::placeholder { color: var(--soluk); opacity: 1; }
 .giris[aria-invalid="true"] { border-color: var(--borc-yazi); border-width: 2px; }
 .hata { margin-top: 4px; color: var(--borc-yazi); font-size: 0.9375rem; font-weight: 600; }
@@ -334,7 +339,7 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
 .bekleyen-ozet { margin-top: 8px; padding: 8px 16px; background: var(--uyari-zemin); color: var(--uyari-yazi); border: 1px solid var(--uyari-kenar); border-radius: 8px; font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; }
 
 /* Alt sekmeler */
-.alt { flex: none; background: var(--menu); }
+.alt { flex: none; background: var(--menu); padding-bottom: env(safe-area-inset-bottom); padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
 .alt ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
 .alt ul.dort { grid-template-columns: repeat(4, 1fr); }
 .alt ul.bes { grid-template-columns: repeat(5, 1fr); }
@@ -530,16 +535,22 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
                 </div>
                 <p class="hata" id="f-musteri-hata" role="alert" hidden></p>
               </div>
+              <div class="alan" id="f-fiyat-alan" hidden>
+                <label for="f-fiyat">Fiyat (TL/kg)</label>
+                <input class="giris num" type="text" id="f-fiyat" readonly tabindex="-1" aria-describedby="f-fiyat-yardim">
+                <p class="yardim" id="f-fiyat-yardim">Günün fiyatıdır; değiştirilemez.</p>
+              </div>
+              <p class="yardim" id="f-otomatik-yok" hidden>Bu tarih için otomatik hesap yapılmaz. Tutarı yazınız; kilogram boş bırakılırsa o günün fiyatı kullanılacaktır.</p>
+              <div class="alan" id="f-kg-alan" hidden>
+                <label for="f-kg">Kilogram</label>
+                <input class="giris num" type="text" id="f-kg" inputmode="decimal" placeholder="Örnek: 1.250,5" autocomplete="off" aria-describedby="f-kg-hata">
+                <p class="hata" id="f-kg-hata" role="alert" hidden></p>
+              </div>
               <div class="alan">
                 <label for="f-tutar">Tutar (TL)</label>
-                <input class="giris num" type="text" id="f-tutar" inputmode="decimal" placeholder="Örnek: 25.000,00" autocomplete="off" aria-describedby="f-tutar-hata">
+                <input class="giris num" type="text" id="f-tutar" inputmode="decimal" placeholder="Örnek: 25.000,00" autocomplete="off" aria-describedby="f-tutar-yardim f-tutar-hata">
+                <p class="yardim" id="f-tutar-yardim" hidden>Kilogramı ya da tutarı yazın; diğeri fiyatla hesaplanır.</p>
                 <p class="hata" id="f-tutar-hata" role="alert" hidden></p>
-              </div>
-              <div class="alan" id="f-kg-alan" hidden>
-                <label for="f-kg">Miktar (kg)</label>
-                <input class="giris num" type="text" id="f-kg" inputmode="decimal" placeholder="İsteğe bağlı" autocomplete="off" aria-describedby="f-kg-yardim f-kg-hata">
-                <p class="yardim" id="f-kg-yardim">Boş bırakılırsa günün fiyatı kullanılacaktır.</p>
-                <p class="hata" id="f-kg-hata" role="alert" hidden></p>
               </div>
               <div class="alan">
                 <label id="f-odeme-etiket">Ödeme şekli</label>
@@ -757,6 +768,59 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
   function kgCoz(metin) {
     if (String(metin === null || metin === undefined ? "" : metin).trim() === "") { return 0; }
     return sayiMetniCoz(metin, /kg$/i, 1000000);
+  }
+  // Fiyat (TL/kg): en çok iki ondalık; boş ya da geçersiz: null
+  function fiyatCoz(metin) { return sayiMetniCoz(metin, /(tl)?(\/?kg)?$/i, 100000); }
+
+  /* Fındık bedeli: masaüstündeki Hesap.TutarYuvarla / KgYuvarla ile aynı yuvarlama (yarım yukarı, kayan nokta yok).
+     Elif: tutar en yakın 100 TL, kg tam sayı (sonuç 0 olursa 2 ondalık); diğerleri: 2 ondalık. MARKA.yuvarlama === "elif". */
+  function elifYuvarlama() { return typeof MARKA !== "undefined" && MARKA.yuvarlama === "elif"; }
+  function bolYuvarla(pay, payda) {
+    var r = pay % payda;
+    var q = (pay - r) / payda;
+    return (2 * r >= payda) ? q + 1 : q;
+  }
+  function kurus(n) { return Math.round(n * 100); }
+  // p = tutar x 10000 (tam sayı)
+  function tutarYuvarlaOlcekli(p) {
+    if (elifYuvarlama()) {
+      var yuz = bolYuvarla(p, 1000000) * 100;
+      if (yuz !== 0) { return yuz; }
+    }
+    return bolYuvarla(p, 100) / 100;
+  }
+  function tutarYuvarla(d) { return tutarYuvarlaOlcekli(Math.round(d * 10000)); }
+  // değer = pay / payda (ikisi de pozitif tam sayı)
+  function kgYuvarlaOran(pay, payda) {
+    if (elifYuvarlama()) {
+      var b = bolYuvarla(pay, payda);
+      if (b !== 0) { return b; }
+    }
+    return bolYuvarla(pay * 100, payda) / 100;
+  }
+  function kgYuvarla(d) { return kgYuvarlaOran(Math.round(d * 10000), 10000); }
+  // kaynak "kg": tutar = tutarYuvarla(kg x fiyat); kaynak "tutar": kg = kgYuvarla(tutar / fiyat). Olmuyorsa null.
+  function bedelHesapla(kaynak, kgDeger, tutarDeger, fiyat) {
+    var f = kurus(fiyat);
+    if (!(f > 0)) { return null; }
+    if (kaynak === "kg") { return { tutar: tutarYuvarlaOlcekli(kurus(kgDeger) * f) }; }
+    if (kaynak === "tutar") { return { kg: kgYuvarlaOran(kurus(tutarDeger), f) }; }
+    return null;
+  }
+  /* Sunucuya gidecek tutar/kg (yalnız otomatik hesap kipinde fiyat > 0 verilir; fiyat salt okunur, günün fiyatıdır):
+     - kg yazıldıysa: kg + ekranda görünen yuvarlanmış tutar (tutarYuvarla(kg x fiyat)) gider.
+     - tutar yazıldıysa: yalnız tutar gider; kg'ı bilgisayar kendi günlük fiyatıyla hesaplar (masaüstü penceresi gibi).
+     fiyat yoksa (otomatik hesap yok) ya da kaynak belli değilse yazılanlar olduğu gibi gider.
+     Dönüş: {tutar, kg(0=gönderme), hesapTutar, hesapKg} ya da {hata:"tutar"|"kg"}. */
+  function bedelGonderim(kaynak, kgDeger, tutarDeger, fiyat) {
+    if (!(fiyat > 0) || (kaynak !== "kg" && kaynak !== "tutar")) { return { tutar: tutarDeger, kg: kgDeger, hesapTutar: tutarDeger, hesapKg: kgDeger }; }
+    var h = bedelHesapla(kaynak, kgDeger, tutarDeger, fiyat);
+    if (kaynak === "kg") {
+      if (!(h.tutar > 0)) { return { hata: "tutar" }; }
+      return { tutar: h.tutar, kg: kgDeger, hesapTutar: h.tutar, hesapKg: kgDeger };
+    }
+    if (!(h.kg > 0)) { return { hata: "kg" }; }
+    return { tutar: tutarDeger, kg: 0, hesapTutar: tutarDeger, hesapKg: h.kg };
   }
 
   function uuidBaytlardan(b) {
@@ -2221,6 +2285,8 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
   var islemMesgul = "";        // geri alma isteği süren kaydın no'su
   var bekleyenMesaj = null;    // { tur: "olumlu" | "hata", metin }
   var fTur = "", fOdeme = "nakit", fMusteri = null, fOnay = null, fMesaj = null;
+  var fKaynak = "";            // fındık bedelinde kullanıcının en son yazdığı kutu: "kg" | "tutar" | ""
+  var fOnayEk = "";            // onay kutusuna eklenen fiyat/kg/tutar satırı
   var fTarihDokunuldu = false; // kullanıcı tarih alanını kendisi değiştirdi mi (değiştirmediyse bugüne güncel tutulur)
 
   function sunucuKaydiDuzelt(k) {
@@ -2422,6 +2488,56 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     secenekDugmeleri("f-tur-grup", "data-tur", t);
     $("f-kg-alan").hidden = t !== "bedel";
     alanHata("f-tur-hata", "");
+    if (t === "bedel") {
+      if (fKaynak === "" && $("f-tutar").value.trim() !== "" && $("f-kg").value.trim() === "") { fKaynak = "tutar"; }
+    }
+    bedelFiyatTarihe();
+  }
+  /* ---------- Fındık bedeli: fiyat / kg / tutar ---------- */
+  // Otomatik hesap yalnız seçili tarih bugünse ve özette günün fiyatı varsa yapılır (fiyat kutusu salt okunur, hep bu fiyat).
+  function bedelFiyat() {
+    var oz = ozet();
+    if ($("f-tarih").value !== bugunIso() || !oz || typeof oz.fiyat !== "number" || !(oz.fiyat > 0)) { return null; }
+    return oz.fiyat;
+  }
+  function bedelFiyatTarihe() {
+    var bedel = fTur === "bedel";
+    var f = bedel ? bedelFiyat() : null;
+    var oto = f !== null;
+    $("f-fiyat-alan").hidden = !oto;
+    $("f-tutar-yardim").hidden = !oto;
+    $("f-otomatik-yok").hidden = !bedel || oto;
+    if (!bedel) { return; }
+    var yeni = oto ? paraBicim(f) : "";
+    if ($("f-fiyat").value !== yeni) {
+      $("f-fiyat").value = yeni;
+      if (!oto && fKaynak !== "") { $(fKaynak === "kg" ? "f-tutar" : "f-kg").value = ""; } // eski hesaplanan değer kalmasın
+    }
+    if (!oto) { fKaynak = ""; } else { bedelYenile(); }
+  }
+  // Son yazılan kutu (kg ya da tutar) kaynaktır; diğeri fiyatla hesaplanıp yazılır
+  function bedelYenile() {
+    if (fTur !== "bedel" || fKaynak === "") { return; }
+    var fiyat = fiyatCoz($("f-fiyat").value);
+    if (fiyat === null) { return; }
+    var kaynakKutu = $(fKaynak === "kg" ? "f-kg" : "f-tutar"), hedefKutu = $(fKaynak === "kg" ? "f-tutar" : "f-kg");
+    var kgd = kgCoz($("f-kg").value), td = tutarCoz($("f-tutar").value);
+    var kaynakDeger = fKaynak === "kg" ? kgd : td;
+    if (!(kaynakDeger > 0)) { hedefKutu.value = ""; return; }
+    var h = bedelHesapla(fKaynak, kgd, td, fiyat);
+    if (!h) { return; }
+    if (fKaynak === "kg") { hedefKutu.value = h.tutar > 0 ? paraBicim(h.tutar) : ""; }
+    else { hedefKutu.value = h.kg > 0 ? kgBicim(h.kg) : ""; }
+  }
+  function bedelKutuYazildi(kutu) {
+    if (fTur !== "bedel" || bedelFiyat() === null) { return; } // otomatik hesap yoksa kutular birbirine dokunmaz
+    var diger = kutu === "kg" ? "f-tutar" : "f-kg";
+    if ($(kutu === "kg" ? "f-kg" : "f-tutar").value.trim() === "") {
+      if (fKaynak === kutu) { fKaynak = ""; $(diger).value = ""; }
+      return;
+    }
+    fKaynak = kutu;
+    bedelYenile();
   }
   function odemeSec(o) {
     fOdeme = o;
@@ -2432,7 +2548,8 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     fMusteri = null;
     turSec("");
     odemeSec("nakit");
-    $("f-ara").value = ""; $("f-tutar").value = ""; $("f-kg").value = ""; $("f-aciklama").value = "";
+    $("f-ara").value = ""; $("f-tutar").value = ""; $("f-kg").value = ""; $("f-aciklama").value = ""; $("f-fiyat").value = "";
+    fKaynak = "";
     fTarihDokunuldu = false;
     $("f-tarih").value = bugunIso();
     hatalariTemizle();
@@ -2484,6 +2601,7 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
   function kayitCiz() {
     tarihiYenile();
     $("f-tarih").max = bugunIso();
+    bedelFiyatTarihe();
     musteriSecimiCiz();
     var m = $("f-mesaj");
     temizle(m);
@@ -2508,7 +2626,10 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     else if (idSayi === null) { hata("f-musteri-hata", "Bu müşteri için kayıt gönderilememektedir. Müşteri bilgisi eksiktir.", "f-ara"); }
     if ($("f-tutar").value.trim() === "") { hata("f-tutar-hata", "Tutarı giriniz.", "f-tutar"); }
     else if (tutar === null) { hata("f-tutar-hata", "Tutar geçerli değildir. Binlik ayırıcı için nokta, kuruş için virgül kullanınız (örnek: 25.000,50).", "f-tutar"); }
-    if (fTur === "bedel" && kgm === null) { hata("f-kg-hata", "Miktar geçerli değildir. Örnek: 1.250,5 (en çok iki ondalık).", "f-kg"); }
+    if (fTur === "bedel" && kgm === null) { hata("f-kg-hata", "Kilogram geçerli değildir. Örnek: 1.250,5 (en çok iki ondalık).", "f-kg"); }
+    // Fiyat salt okunur: otomatik hesap kipinde kutudaki (görünen) günün fiyatı, değilse 0
+    var fiyat = 0;
+    if (fTur === "bedel" && bedelFiyat() !== null) { fiyat = fiyatCoz($("f-fiyat").value) || 0; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih)) { hata("f-tarih-hata", "Tarihi seçiniz.", "f-tarih"); }
     else if (tarih > bugunIso()) { hata("f-tarih-hata", "Tarih bugünden ileri olamaz.", "f-tarih"); }
     if (aciklama.length > 200) { hata("f-aciklama-hata", "Açıklama en çok 200 karakter olabilir.", "f-aciklama"); }
@@ -2519,12 +2640,23 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
       return null;
     }
     var t = { tur: fTur, musteriId: idSayi, musteriAd: sec.ad.slice(0, 100), tutar: tutar, odeme: fOdeme, tarih: tarih, aciklama: aciklama };
-    if (fTur === "bedel" && kgm > 0) { t.kg = kgm; }
+    fOnayEk = "";
+    if (fTur === "bedel") {
+      var kaynak = (kgm > 0 && tutar > 0) ? fKaynak : "";
+      var g = bedelGonderim(kaynak, kgm, tutar, fiyat);
+      if (g.hata === "tutar") { alanHata("f-kg-hata", "Hesaplanan tutar sıfırdan büyük olmalıdır.", "f-kg"); $("f-kg").focus(); return null; }
+      if (g.hata === "kg") { alanHata("f-tutar-hata", "Hesaplanan kilogram sıfırdan büyük olmalıdır. Tutarı ya da fiyatı kontrol ediniz.", "f-tutar"); $("f-tutar").focus(); return null; }
+      t.tutar = g.tutar;
+      if (g.kg > 0) { t.kg = g.kg; }
+      if (fiyat > 0 && kaynak !== "") {
+        fOnayEk = "Fiyat: " + paraBicim(fiyat) + " TL/kg · " + (kaynak === "tutar" ? "yaklaşık " : "") + kgBicim(g.hesapKg) + " kg · " + paraBicim(g.hesapTutar) + " TL";
+      }
+    }
     return t;
   }
   function onayGoster(t) {
     fOnay = t;
-    $("f-onay-metin").textContent = kayitOzeti(t, bugunIso());
+    $("f-onay-metin").textContent = kayitOzeti(t, bugunIso()) + (fOnayEk ? "\n" + fOnayEk : "");
     $("f-alanlar").disabled = true;
     $("f-gonder").hidden = true;
     $("f-onay").hidden = false;
@@ -2829,8 +2961,10 @@ a.kart-link { display: block; color: inherit; text-decoration: none; }
     if (b) { odemeSec(b.getAttribute("data-odeme")); }
   });
   $("f-ara").addEventListener("input", musteriSecimiCiz);
-  $("f-tarih").addEventListener("input", function () { fTarihDokunuldu = true; });
-  $("f-tarih").addEventListener("change", function () { fTarihDokunuldu = true; });
+  $("f-tarih").addEventListener("input", function () { fTarihDokunuldu = true; bedelFiyatTarihe(); });
+  $("f-tarih").addEventListener("change", function () { fTarihDokunuldu = true; bedelFiyatTarihe(); });
+  $("f-kg").addEventListener("input", function () { bedelKutuYazildi("kg"); });
+  $("f-tutar").addEventListener("input", function () { bedelKutuYazildi("tutar"); });
   $("f-degistir").addEventListener("click", function () {
     fMusteri = null;
     $("f-ara").value = "";
