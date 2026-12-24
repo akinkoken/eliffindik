@@ -368,6 +368,171 @@ a.dugme-duz { text-decoration: none; }
 .ekstre-mesaj:empty { display: none; }
 .dugme:disabled, .dugme-sari:disabled { opacity: 0.7; cursor: progress; }
 
+/* ---------- Ferah düzen (24.12.2026): az kutu, geniş boşluk, hafif düğme. Yukarıdaki kuralların üzerine yazar. ---------- */
+body { line-height: 1.5; }
+main { padding: 12px 20px 40px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.ekran > * + * { margin-top: 24px; }
+.ekran > [hidden]:first-child + * { margin-top: 0; }
+.kart, .m-satir { border-radius: 16px; }
+.kart-ic { padding: 24px 20px; }
+.baslik-2 { font-size: 1.1875rem; }
+.etiket { font-size: 1rem; font-weight: 400; }
+.ust-satir { min-height: 64px; gap: 12px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.ust-simge { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; color: var(--menu-yazi); }
+.ust-simge svg { width: 24px; height: 24px; }
+.ust-simge[aria-current="page"] { color: var(--sari); }
+.esit-satir { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px; color: var(--soluk); font-size: 0.9375rem; }
+.yenile { width: 44px; height: 44px; margin-right: -10px; color: var(--yazi); }
+#bilgi { margin-bottom: 24px; }
+
+/* Düğme: seçili olmayan düğme dolu siyah değil, ince çerçeveli */
+.dugme { background: var(--kart); color: var(--yazi); border-color: var(--kutu-kenar); }
+.dugme, .dugme-sari { min-height: 52px; border-radius: 12px; }
+.dugme[aria-pressed="true"] { background: var(--sari); color: var(--sari-yazi); border-color: var(--sari); }
+
+/* Özet */
+.o-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.o-firma { font-family: var(--font-baslik); font-weight: 700; font-size: 1.375rem; line-height: 1.25; }
+.o-grup .o-baslik { font-family: var(--font-baslik); font-weight: 700; font-size: 1.1875rem; margin: 8px 0 12px; }
+.kasa { padding: 0; border-left-width: 6px; }
+.kasa-hucre { padding: 20px 24px; }
+.kasa-hucre + .kasa-hucre { border-top: 1px solid var(--cizgi); }
+.kasa .buyuk { margin-top: 4px; }
+.defter li { padding: 18px 20px; min-height: 64px; align-items: center; }
+.defter .deger { font-size: 1.1875rem; }
+
+/* Müşteriler */
+.alan label { font-size: 1rem; margin-bottom: 8px; }
+.m-liste { margin-top: 24px; }
+.m-liste li + li { margin-top: 16px; }
+.m-satir { display: block; padding: 20px; }
+.m-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.m-ad { font-size: 1.125rem; }
+.m-sag { gap: 6px; }
+.m-net { font-size: 1.0625rem; }
+.m-alt { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 12px; }
+.m-hucre small { display: block; color: var(--soluk); font-size: 0.875rem; }
+
+/* Müşteri kartı, hareket satırları */
+.ozet-iki > div { padding: 20px; }
+.ozet-iki > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bekleyen-ozet { margin-top: 16px; padding: 14px 20px; border-radius: 12px; }
+.hareketler li { padding: 18px 20px; }
+.h-a { font-size: 1.0625rem; }
+.h-t { font-size: 0.9375rem; margin-top: 2px; }
+.h-v small + small { font-weight: 400; color: var(--soluk); margin-top: 2px; }
+.ekstre-alan { padding: 20px; }
+
+/* Günlük Hareketler */
+#ekran-gunluk > * + * { margin-top: 12px; }
+.g-gun { gap: 12px; }
+.g-gun .dugme { width: 52px; }
+.g-bilgi { font-size: 1rem; }
+.g-ust { padding: 20px; }
+#g-liste .kart + .kart { margin-top: 24px; }
+
+/* Kayıt formu */
+.giris { min-height: 56px; border-radius: 12px; font-size: 1.0625rem; }
+.giris[readonly] { background: var(--notr-zemin); border-color: transparent; font-weight: 700; }
+.yardim, .hata { margin-top: 8px; font-size: 0.9375rem; }
+.form-kart > * + * { margin-top: 28px; }
+.secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.secenekler .dugme:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.m-secili { padding: 8px 12px 8px 16px; border-radius: 12px; min-height: 56px; }
+.m-sec-liste { border-radius: 12px; max-height: 288px; }
+.m-sec-liste button { min-height: 56px; }
+.onay-dugmeler { gap: 12px; margin-top: 16px; }
+/* Kayıt: önce tür, sonra müşteri, sonra tek ekrana sığan bilgiler. Gönder altta sabit. */
+main.g-kayit .esit-satir { display: none; }
+main.g-kayit { padding-bottom: 0; scroll-padding: 16px 0 88px; }
+#ekran-kayit > * + * { margin-top: 16px; }
+.t-liste { margin-top: 12px; overflow: hidden; }
+.t-satir { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 16px 20px; background: none; border: 0; text-align: left; color: var(--yazi); }
+.t-satir + .t-satir { border-top: 1px solid var(--cizgi); }
+.t-ikon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--sari); color: var(--sari-yazi); }
+.t-ikon svg { width: 26px; height: 26px; }
+.t-yazi b { display: block; font-family: var(--font-baslik); font-size: 1.125rem; }
+.t-yazi small { display: block; color: var(--soluk); font-size: 0.9375rem; margin-top: 2px; }
+#f-adim-bilgi > * + * { margin-top: 8px; }
+.f-geri { font-family: var(--font-baslik); font-size: 1.1875rem; }
+.f-geri svg { width: 24px; height: 24px; }
+.m-secili .f-secili-yazi { flex: 1; }
+.f-secili-yazi small { display: block; font-weight: 400; font-size: 0.9375rem; line-height: 1.4; }
+#f-arama .m-sec-liste { max-height: none; margin: 12px 0 20px; }
+.f-bilgi { padding-top: 8px; }
+.f-bilgi > * + * { margin-top: 16px; }
+.f-bilgi label { margin-bottom: 6px; }
+.f-ikili { display: flex; gap: 12px; }
+.f-ikili > .alan { flex: 1 1 0; min-width: 0; }
+.f-ikili .giris { padding-left: 14px; padding-right: 10px; }
+#f-tutar, #f-kg { font-weight: 700; font-size: 1.1875rem; }
+.f-fiyat { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.f-bilgi .f-fiyat label { margin: 0; font-weight: 600; font-size: 1rem; }
+.f-fiyat label small { display: block; color: var(--soluk); font-weight: 400; font-size: 0.875rem; }
+.f-fiyat .giris { flex: none; width: calc(50% - 6px); min-height: 48px; font-weight: 700; padding-left: 14px; padding-right: 10px; }
+#f-fiyat-hata { margin: -4px 0 12px; }
+.m-sec-liste .t-baslik { padding: 14px 16px 6px; color: var(--soluk); font-size: 0.875rem; font-weight: 700; }
+#f-odeme-grup.uclu { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#f-odeme-grup.uclu .dugme:last-child { grid-column: auto; }
+.onay-kutu { margin-top: 0; padding: 20px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px; }
+.f-alt { position: sticky; bottom: 0; margin: 8px -4px 0; padding: 12px 4px 14px; background: var(--zemin); }
+.onay-dugmeler > * { flex: 1; }
+
+/* Bekleyenler */
+.k-kart { padding: 20px; }
+.k-ust .k-ad { font-size: 1.0625rem; }
+.k-tutar { font-size: 1.1875rem; margin-top: 8px; }
+.k-alt { margin-top: 4px; }
+.k-not { margin-top: 16px; padding: 12px 16px; border-radius: 12px; }
+.k-eylem { margin-top: 16px; }
+
+/* Depolar, Ayarlar */
+.d-satir { min-height: 56px; }
+.d-satirlar { margin-top: 16px; }
+.d-kutu { padding: 20px 16px; border-radius: 12px; }
+.ikon-kart { padding: 20px; align-items: flex-start; }
+.ikon-kart .m b { font-size: 1.0625rem; }
+.ikon-kart .m span { font-size: 0.9375rem; margin-top: 2px; }
+.seg { margin-top: 12px; }
+.seg button { padding: 8px 14px; }
+
+/* Alt menü: beş sekme */
+.alt ul { grid-template-columns: repeat(5, 1fr); }
+.alt ul.dort { grid-template-columns: repeat(4, 1fr); }
+.alt ul.uc { grid-template-columns: repeat(3, 1fr); }
+.alt a { min-height: 72px; font-size: 0.8125rem; gap: 6px; border-top-width: 3px; }
+.alt a svg { width: 26px; height: 26px; }
+
+/* Kısa telefon: kayıt bilgileri yine kaydırmadan sığsın */
+@media (max-height: 740px) {
+  main.g-kayit { padding-top: 4px; }
+  .g-kayit .giris { min-height: 48px; }
+  .g-kayit .dugme, .g-kayit .dugme-sari { min-height: 46px; }
+  .g-kayit .m-secili { min-height: 52px; padding-top: 4px; padding-bottom: 4px; }
+  .g-kayit .f-secili-yazi small { font-size: 0.875rem; line-height: 1.3; }
+  .g-kayit #f-odeme-etiket, .g-kayit #f-tutar-yardim { display: none; }
+  .g-kayit .f-bilgi { padding-top: 0; }
+  .g-kayit .f-bilgi > * + * { margin-top: 12px; }
+  .g-kayit .f-bilgi label { font-size: 0.9375rem; margin-bottom: 4px; }
+  .g-kayit .f-fiyat { margin-bottom: 8px; }
+  .g-kayit .f-fiyat .giris { min-height: 44px; }
+  .g-kayit .f-alt { margin-top: 4px; padding: 8px 4px 10px; }
+  .alt a { min-height: 60px; gap: 4px; }
+}
+
+/* Klavye açıkken (pencere kısalan telefonlar): yer yazılan kutuya kalsın */
+@media (max-height: 540px) and (max-width: 480px) {
+  main.g-kayit ~ .alt { display: none; }
+  .g-kayit .f-alt { position: static; }
+}
+
+/* Dar telefon (360 px): başlık ve tutar tek satırda kalsın */
+@media (max-width: 379px) {
+  .ust-satir { gap: 8px; }
+  .ust-satir h1 { font-size: 1.0625rem; }
+  .ozet-iki .buyuk { font-size: 1.0625rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -466,15 +631,21 @@ a.dugme-duz { text-decoration: none; }
 <img class="amblem logo-baslik" src="logo-baslik.png" alt="Elif Fındık" width="93" height="52">
 <!-- MARKA-BASLIK-BITIS -->
       <h1 id="baslik">Özet</h1>
-      <button type="button" class="yenile" id="yenile" aria-label="Yenile" title="Yenile" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-      </button>
+      <a class="ust-simge" href="#ayarlar" id="nav-ayarlar" aria-label="Ayarlar" title="Ayarlar" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
     </div>
     <div class="serit" id="serit-ornek" hidden>ÖRNEK · Gösterilen veriler gerçek değildir.</div>
     <div class="serit cevrimdisi" id="serit-cevrimdisi" role="status" hidden></div>
   </header>
 
   <main id="ana" tabindex="-1">
+    <div class="esit-satir" id="esit-satir" hidden>
+      <span class="num" id="esitleme"></span>
+      <button type="button" class="yenile" id="yenile" aria-label="Yenile" title="Yenile" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      </button>
+    </div>
     <div id="bilgi" hidden></div>
 
     <!-- KURULUM -->
@@ -542,68 +713,93 @@ a.dugme-duz { text-decoration: none; }
     <!-- YENİ KAYIT -->
     <section class="ekran" id="ekran-kayit" aria-label="Yeni Kayıt" hidden>
       <div id="f-mesaj" role="status" hidden></div>
-      <div class="kart"><div class="kart-ic">
         <form id="f-form" novalidate>
           <fieldset id="f-alanlar" style="border:0;margin:0;padding:0;min-width:0">
-            <div class="form-kart">
-              <div class="alan">
-                <label id="f-tur-etiket">Kayıt türü</label>
-                <div class="secenekler" role="group" aria-labelledby="f-tur-etiket" id="f-tur-grup">
-                  <button type="button" class="dugme" data-tur="tahsilat" aria-pressed="false">Tahsilat</button>
-                  <button type="button" class="dugme" data-tur="avans" aria-pressed="false">Avans Ver</button>
-                  <button type="button" class="dugme" data-tur="bedel" aria-pressed="false">Fındık Bedeli Öde</button>
-                </div>
-                <p class="hata" id="f-tur-hata" role="alert" hidden></p>
+            <!-- 1. adım: tür -->
+            <div id="f-adim-tur">
+              <h2 class="baslik-2" id="f-tur-etiket">Ne kaydedeceksiniz?</h2>
+              <div class="kart t-liste" role="group" aria-labelledby="f-tur-etiket" id="f-tur-grup">
+              <button type="button" class="t-satir" data-tur="tahsilat" aria-pressed="false">
+                <span class="t-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
+                <span class="t-yazi"><b>Tahsilat</b><small>Müşteriden alınan para</small></span>
+              </button>
+              <button type="button" class="t-satir" data-tur="avans" aria-pressed="false">
+                <span class="t-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/></svg></span>
+                <span class="t-yazi"><b>Avans Ver</b><small>Müşteriye verilen avans</small></span>
+              </button>
+              <button type="button" class="t-satir" data-tur="bedel" aria-pressed="false">
+                <span class="t-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/></svg></span>
+                <span class="t-yazi"><b>Fındık Bedeli Öde</b><small>Alınan fındığın karşılığı</small></span>
+              </button>
+              <button type="button" class="t-satir" data-tur="gider" id="f-tur-gider" aria-pressed="false" hidden>
+                <span class="t-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+                <span class="t-yazi"><b>Gider</b><small>Akaryakıt, nakliye, elektrik…</small></span>
+              </button>
               </div>
+              <p class="hata" id="f-tur-hata" role="alert" hidden></p>
+            </div>
+            <!-- 2. adım: müşteri, 3. adım: bilgiler -->
+            <div class="form-kart" id="f-adim-bilgi" hidden>
+              <button type="button" class="dugme-duz geri f-geri" id="f-tur-geri" aria-label="Kayıt türünü değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span id="f-tur-ad"></span></button>
               <div class="alan" id="f-musteri-alan">
-                <label for="f-ara" id="f-musteri-etiket">Müşteri</label>
                 <div class="m-secili" id="f-secili" hidden>
-                  <span id="f-secili-ad"></span>
+                  <span class="f-secili-yazi"><b id="f-secili-ad"></b><small class="num" id="f-secili-alt"></small></span>
                   <button type="button" class="dugme-duz" id="f-degistir">Değiştir</button>
                 </div>
                 <div id="f-arama">
+                  <label for="f-ara" id="f-musteri-etiket">Müşteri</label>
                   <input class="giris" type="search" id="f-ara" placeholder="Adın herhangi bir bölümünü yazınız" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="f-musteri-hata">
                   <ul class="m-sec-liste" id="f-musteri-liste"></ul>
                 </div>
                 <p class="hata" id="f-musteri-hata" role="alert" hidden></p>
               </div>
-              <div class="alan" id="f-fiyat-alan" hidden>
-                <label for="f-fiyat">Fiyat (TL/kg)</label>
-                <input class="giris num" type="text" id="f-fiyat" readonly tabindex="-1" aria-describedby="f-fiyat-yardim">
-                <p class="yardim" id="f-fiyat-yardim">Günün fiyatıdır; değiştirilemez.</p>
-              </div>
-              <p class="yardim" id="f-otomatik-yok" hidden>Bu tarih için otomatik hesap yapılmaz. Tutarı yazınız; kilogram boş bırakılırsa o günün fiyatı kullanılacaktır.</p>
-              <div class="alan" id="f-kg-alan" hidden>
-                <label for="f-kg">Kilogram</label>
-                <input class="giris num" type="text" id="f-kg" inputmode="decimal" placeholder="Örnek: 1.250,5" autocomplete="off" aria-describedby="f-kg-hata">
-                <p class="hata" id="f-kg-hata" role="alert" hidden></p>
-              </div>
-              <div class="alan">
-                <label for="f-tutar">Tutar (TL)</label>
-                <input class="giris num" type="text" id="f-tutar" inputmode="decimal" placeholder="Örnek: 25.000,00" autocomplete="off" aria-describedby="f-tutar-yardim f-tutar-hata">
-                <p class="yardim" id="f-tutar-yardim" hidden>Kilogramı ya da tutarı yazın; diğeri fiyatla hesaplanır.</p>
-                <p class="hata" id="f-tutar-hata" role="alert" hidden></p>
-              </div>
-              <div class="alan">
-                <label id="f-odeme-etiket">Ödeme şekli</label>
-                <div class="secenekler" role="group" aria-labelledby="f-odeme-etiket" id="f-odeme-grup">
-                  <button type="button" class="dugme" data-odeme="nakit" aria-pressed="true">Nakit</button>
-                  <button type="button" class="dugme" data-odeme="havale" aria-pressed="false">Havale</button>
+              <div class="f-bilgi" id="f-bilgi" hidden>
+                <div id="f-tutar-bolum">
+                  <div class="f-fiyat" id="f-fiyat-alan" hidden>
+                    <label for="f-fiyat">Fiyat (TL/kg)<small id="f-fiyat-not"></small></label>
+                    <input class="giris num" type="text" id="f-fiyat" inputmode="decimal" autocomplete="off" aria-describedby="f-fiyat-hata">
+                  </div>
+                  <p class="hata" id="f-fiyat-hata" role="alert" hidden></p>
+                  <div class="f-ikili">
+                    <div class="alan" id="f-kg-alan" hidden>
+                      <label for="f-kg">Kilogram</label>
+                      <input class="giris num" type="text" id="f-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-tutar-yardim f-kg-hata">
+                      <p class="hata" id="f-kg-hata" role="alert" hidden></p>
+                    </div>
+                    <div class="alan">
+                      <label for="f-tutar">Tutar (TL)</label>
+                      <input class="giris num" type="text" id="f-tutar" inputmode="decimal" autocomplete="off" aria-describedby="f-tutar-yardim f-tutar-hata">
+                      <p class="hata" id="f-tutar-hata" role="alert" hidden></p>
+                    </div>
+                  </div>
+                  <p class="yardim" id="f-tutar-yardim" hidden>Birini yazın, diğeri hesaplanır.</p>
+                  <p class="yardim" id="f-otomatik-yok" hidden>Fiyat boşsa o günün fiyatı; kilogram ve tutar birlikte yazılırsa tutar / kg kullanılır.</p>
                 </div>
-              </div>
-              <div class="alan">
-                <label for="f-tarih">Tarih</label>
-                <input class="giris num" type="date" id="f-tarih" aria-describedby="f-tarih-hata">
-                <p class="hata" id="f-tarih-hata" role="alert" hidden></p>
-              </div>
-              <div class="alan">
-                <label for="f-aciklama">Açıklama (isteğe bağlı)</label>
-                <input class="giris" type="text" id="f-aciklama" maxlength="200" autocomplete="off" aria-describedby="f-aciklama-hata">
-                <p class="hata" id="f-aciklama-hata" role="alert" hidden></p>
+                <div class="alan">
+                  <label id="f-odeme-etiket">Ödeme şekli</label>
+                  <div class="secenekler" role="group" aria-labelledby="f-odeme-etiket" id="f-odeme-grup">
+                    <button type="button" class="dugme" data-odeme="nakit" aria-pressed="true">Nakit</button>
+                    <button type="button" class="dugme" data-odeme="havale" aria-pressed="false">Havale</button>
+                    <button type="button" class="dugme" data-odeme="kart" id="f-odeme-kart" aria-pressed="false" hidden>K. Kartı</button>
+                  </div>
+                  <p class="yardim" id="f-kart-not" hidden>Kart harcaması kasadan düşmez.</p>
+                </div>
+                <div class="f-ikili">
+                  <div class="alan">
+                    <label for="f-tarih">Tarih</label>
+                    <input class="giris num" type="date" id="f-tarih" aria-describedby="f-tarih-hata">
+                    <p class="hata" id="f-tarih-hata" role="alert" hidden></p>
+                  </div>
+                  <div class="alan">
+                    <label for="f-aciklama">Açıklama</label>
+                    <input class="giris" type="text" id="f-aciklama" maxlength="200" autocomplete="off" placeholder="İsteğe bağlı" aria-describedby="f-aciklama-hata">
+                    <p class="hata" id="f-aciklama-hata" role="alert" hidden></p>
+                  </div>
+                </div>
               </div>
             </div>
           </fieldset>
-          <button type="submit" class="dugme-sari tam" id="f-gonder" style="margin-top:16px">Gönder</button>
+          <div class="f-alt" id="f-alt" hidden><button type="submit" class="dugme-sari tam" id="f-gonder">Gönder</button></div>
           <div class="onay-kutu" id="f-onay" role="group" aria-label="Kayıt Onayı" hidden>
             <p id="f-onay-metin"></p>
             <div class="onay-dugmeler">
@@ -612,7 +808,6 @@ a.dugme-duz { text-decoration: none; }
             </div>
           </div>
         </form>
-      </div></div>
     </section>
 
     <!-- BEKLEYENLER -->
@@ -678,9 +873,6 @@ a.dugme-duz { text-decoration: none; }
       <li><a href="#depolar" id="nav-depolar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg>
         Depolar</a></li>
-      <li><a href="#ayarlar" id="nav-ayarlar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-        Ayarlar</a></li>
     </ul>
   </nav>
 </div>
@@ -768,7 +960,7 @@ a.dugme-duz { text-decoration: none; }
   // Açılış katmanındaki firma adı (son bilinen firma); yoksa yalnız logo. Hata sayfayı bozmaz.
   try {
     var acAd = document.getElementById("c2-ad");
-    var acFirma = depoOku(sakla("firma"));
+    var acFirma = MARKA.ekranAdi || depoOku(sakla("firma"));
     if (acAd && acFirma) {
       acilisHarfleri(acFirma).forEach(function (o) {
         var sp = document.createElement("span");
@@ -839,12 +1031,13 @@ a.dugme-duz { text-decoration: none; }
     if (kaynak === "tutar") { return { kg: kgYuvarlaOran(kurus(tutarDeger), f) }; }
     return null;
   }
-  /* Sunucuya gidecek tutar/kg (yalnız otomatik hesap kipinde fiyat > 0 verilir; fiyat salt okunur, günün fiyatıdır):
+  /* Sunucuya gidecek tutar/kg (fiyat: kutudaki fiyat; günün fiyatı kendiliğinden gelir, değiştirilebilir):
      - kg yazıldıysa: kg + ekranda görünen yuvarlanmış tutar (tutarYuvarla(kg x fiyat)) gider.
      - tutar yazıldıysa: yalnız tutar gider; kg'ı bilgisayar kendi günlük fiyatıyla hesaplar (masaüstü penceresi gibi).
+       Fiyat kullanıcı tarafından değiştirildiyse (kgGonder) hesaplanan kg da gider: bilgisayardaki günlük fiyat farklıdır.
      fiyat yoksa (otomatik hesap yok) ya da kaynak belli değilse yazılanlar olduğu gibi gider.
      Dönüş: {tutar, kg(0=gönderme), hesapTutar, hesapKg} ya da {hata:"tutar"|"kg"}. */
-  function bedelGonderim(kaynak, kgDeger, tutarDeger, fiyat) {
+  function bedelGonderim(kaynak, kgDeger, tutarDeger, fiyat, kgGonder) {
     if (!(fiyat > 0) || (kaynak !== "kg" && kaynak !== "tutar")) { return { tutar: tutarDeger, kg: kgDeger, hesapTutar: tutarDeger, hesapKg: kgDeger }; }
     var h = bedelHesapla(kaynak, kgDeger, tutarDeger, fiyat);
     if (kaynak === "kg") {
@@ -852,7 +1045,7 @@ a.dugme-duz { text-decoration: none; }
       return { tutar: h.tutar, kg: kgDeger, hesapTutar: h.tutar, hesapKg: kgDeger };
     }
     if (!(h.kg > 0)) { return { hata: "kg" }; }
-    return { tutar: tutarDeger, kg: 0, hesapTutar: tutarDeger, hesapKg: h.kg };
+    return { tutar: tutarDeger, kg: kgGonder ? h.kg : 0, hesapTutar: tutarDeger, hesapKg: h.kg };
   }
 
   function uuidBaytlardan(b) {
@@ -888,14 +1081,15 @@ a.dugme-duz { text-decoration: none; }
   // Onay sorusu (resmî dil). Müşteri adına ek getirilmez; Türkçe ünlü uyumu denenmez.
   // Tarih cümlede yer alır (gg.AA.yyyy). bugun (yyyy-MM-dd) verilir ve kayıt tarihi bugün değilse ikinci satıra uyarı eklenir.
   function kayitOzeti(k, bugun) {
+    function sonEk(s) { return bugun && k.tarih !== bugun ? s + "\nDikkat: Kayıt tarihi bugün değildir." : s; }
     var turAdi = { tahsilat: "tahsilat", avans: "avans", bedel: "fındık bedeli ödemesi" }[k.tur] || String(k.tur);
-    var odeme = { nakit: "nakit", havale: "havale" }[k.odeme] || String(k.odeme);
+    var odeme = { nakit: "nakit", havale: "havale", kart: "K. Kartı" }[k.odeme] || String(k.odeme);
     var miktar = (k.tur === "bedel" && typeof k.kg === "number" && k.kg > 0) ? " (" + kg(k.kg) + ")" : "";
     var t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(k.tarih || ""));
     var tarih = t ? t[3] + "." + t[2] + "." + t[1] : String(k.tarih || "");
+    if (k.tur === "gider") { return sonEk("Gider: " + k.giderTuru + ". " + tarih + " tarihli " + tl(k.tutar) + " " + odeme + " gider kaydı gönderilecektir. Onaylıyor musunuz?"); }
     var s = "Müşteri: " + k.musteriAd + ". " + tarih + " tarihli " + tl(k.tutar) + " " + odeme + " " + turAdi + miktar + " kaydı gönderilecektir. Onaylıyor musunuz?";
-    if (bugun && k.tarih !== bugun) { s += "\nDikkat: Kayıt tarihi bugün değildir."; }
-    return s;
+    return sonEk(s);
   }
 
   // Tarih alanına kullanıcı dokunmadıysa ve değer bugün değilse (gece yarısı geçti, sayfa açık kaldı) bugüne çekilir
@@ -944,6 +1138,8 @@ a.dugme-duz { text-decoration: none; }
   function kayitGovdesi(k) {
     var g = { no: k.no, tur: k.tur, musteriId: k.musteriId, musteriAd: k.musteriAd, tutar: k.tutar, odeme: k.odeme, tarih: k.tarih, aciklama: k.aciklama };
     if (k.tur === "bedel" && typeof k.kg === "number" && k.kg > 0) { g.kg = k.kg; }
+    if (k.tur === "bedel" && typeof k.fiyat === "number" && k.fiyat > 0) { g.fiyat = k.fiyat; }
+    if (k.tur === "gider") { g.giderTuru = k.giderTuru; }
     return g;
   }
 
@@ -987,7 +1183,8 @@ a.dugme-duz { text-decoration: none; }
 
   // ---- Yerel kuyruk: saklamadan okunan diziyi alıp yeni dizi döndüren saf işlevler (localStorage'a dokunmaz) ----
   // Her değişiklik, saklamadan o anda okunan dizi üzerinde yapılır; başka bir sayfa örneğinin kaydı korunur.
-  var TUR_AD = { tahsilat: "Tahsilat", avans: "Avans", bedel: "Fındık bedeli ödemesi" };
+  var TUR_AD = { tahsilat: "Tahsilat", avans: "Avans", bedel: "Fındık bedeli ödemesi", gider: "Gider" };
+  var ODEME_AD = { nakit: "Nakit", havale: "Havale", kart: "K. Kartı" };
   var DURUM_AD = { gonderilmedi: "Gönderilmedi", bekliyor: "Bekliyor", isleniyor: "İşleniyor", kaydedildi: "Kaydedildi", reddedildi: "Reddedildi", gerialindi: "Geri Alındı" };
   var SON_DURUMLAR = ["kaydedildi", "reddedildi", "gerialindi"];
 
@@ -995,15 +1192,19 @@ a.dugme-duz { text-decoration: none; }
     function m(x) { return (x === null || x === undefined) ? "" : String(x); }
     if (!k || typeof k !== "object") { return null; }
     if (typeof k.no !== "string" || !NO_DESENI.test(k.no)) { return null; }
-    if (!TUR_AD.hasOwnProperty(k.tur) || (k.odeme !== "nakit" && k.odeme !== "havale")) { return null; }
-    if (typeof k.musteriId !== "number" || musteriIdCoz(String(k.musteriId)) === null) { return null; }
+    var gider = k.tur === "gider";
+    if (!TUR_AD.hasOwnProperty(k.tur) || !(k.odeme === "nakit" || k.odeme === "havale" || (gider && k.odeme === "kart"))) { return null; }
+    if (gider) { if (typeof k.giderTuru !== "string" || k.giderTuru.trim() === "") { return null; } }
+    else if (typeof k.musteriId !== "number" || musteriIdCoz(String(k.musteriId)) === null) { return null; }
     if (typeof k.tutar !== "number" || !isFinite(k.tutar) || k.tutar <= 0) { return null; }
     if (typeof k.tarih !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(k.tarih)) { return null; }
     var o = {
-      no: k.no, tur: k.tur, musteriId: k.musteriId, musteriAd: m(k.musteriAd).slice(0, 100), tutar: k.tutar, odeme: k.odeme,
+      no: k.no, tur: k.tur, musteriId: gider ? 0 : k.musteriId, musteriAd: gider ? "" : m(k.musteriAd).slice(0, 100), tutar: k.tutar, odeme: k.odeme,
       tarih: k.tarih, aciklama: m(k.aciklama).slice(0, 200), kg: (typeof k.kg === "number" && isFinite(k.kg) && k.kg > 0) ? k.kg : 0,
       durum: DURUM_AD.hasOwnProperty(k.durum) ? k.durum : "gonderilmedi", olusturuldu: m(k.olusturuldu)
     };
+    if (gider) { o.giderTuru = k.giderTuru.slice(0, 100); }
+    if (k.tur === "bedel" && typeof k.fiyat === "number" && isFinite(k.fiyat) && k.fiyat > 0) { o.fiyat = k.fiyat; }
     if (typeof k.hata === "string" && k.hata !== "") { o.hata = k.hata; }
     // neden: kayıt gönderilmedi durumunda kalır ama kalıcı hata değildir (sınır, yetki, eski sunucu); sonra yeniden denenir
     if (typeof k.neden === "string" && k.neden !== "") { o.neden = k.neden.slice(0, 200); }
@@ -1214,7 +1415,7 @@ a.dugme-duz { text-decoration: none; }
   function ozetEkstresiz(ozet) {
     if (!ozet || typeof ozet !== "object") { return ozet === undefined ? null : ozet; }
     var k = {};
-    Object.keys(ozet).forEach(function (a) { k[a] = ozet[a]; });
+    Object.keys(ozet).forEach(function (a) { if (a !== "gunluk") { k[a] = ozet[a]; } });
     k.ekstresiz = true;
     if (Array.isArray(ozet.musteriler)) {
       k.musteriler = ozet.musteriler.map(function (m) {
@@ -1318,6 +1519,64 @@ a.dugme-duz { text-decoration: none; }
     s.avansTL /= 100; s.odemeKg /= 100; s.odemeTL /= 100; s.emanetKg /= 100;
     return s;
   }
+  /* Programın gönderdiği tam günlük liste (ozet.gunluk; sütun sırası MobilOzet.GunlukSutunlari): bilgisayardaki Günlük Hareketler ile aynı.
+     Sütun adları tutmuyorsa null (başka sürüm). Satırlar eskiden yeniye gelir. */
+  var GUNLUK_SUTUN = ["tarih", "saat", "tur", "kisi", "teslimKg", "satinKg", "stokKg", "avansTL", "odemeTL", "tahsilTL", "kasaGirisTL", "kasaCikisTL", "cekTL", "alimTL", "sekil", "aciklama", "curuk", "giderTuru", "giderTL"];
+  function gunlukDuzelt(ham) {
+    if (!ham || typeof ham !== "object" || !Array.isArray(ham.sutun) || !Array.isArray(ham.satirlar) || !/^\d{4}-\d{2}-\d{2}$/.test(String(ham.bas))) { return null; }
+    for (var i = 0; i < GUNLUK_SUTUN.length; i++) { if (ham.sutun[i] !== GUNLUK_SUTUN[i]) { return null; } }
+    function m(x) { return (x === null || x === undefined) ? "" : String(x); }
+    var satirlar = [];
+    ham.satirlar.forEach(function (d) {
+      if (!Array.isArray(d)) { return; }
+      var o = {};
+      GUNLUK_SUTUN.forEach(function (ad, j) {
+        o[ad] = /(Kg|TL)$/.test(ad) ? ((typeof d[j] === "number" && isFinite(d[j])) ? d[j] : null) : m(d[j]);
+      });
+      o.curuk = d[16] === 1 || d[16] === true;
+      satirlar.push(o);
+    });
+    return { bas: ham.bas, satirlar: satirlar };
+  }
+  // Bir günün bölümleri; en yeni üstte. Toplamlara çürük girmez (bilgisayardaki gibi), çürük kg ayrı verilir.
+  function gunlukTam(gunluk, gun) {
+    var s = { avans: [], odeme: [], emanet: [], gider: [], diger: [], adet: 0, satir: 0, avansTL: 0, odemeKg: 0, odemeTL: 0, emanetKg: 0, giderTL: 0, kartTL: 0, odemeCurukKg: 0, emanetCurukKg: 0 };
+    function y(x) { return Math.round((x || 0) * 100); }
+    gunluk.satirlar.forEach(function (r) {
+      if (r.tarih !== gun) { return; }
+      var ac = r.aciklama.replace(/^Makbuz \S+(\s+|$)/, "");
+      var k = { ad: r.kisi || r.tur, tur: r.kisi ? r.tur : "", saat: r.saat, sekil: r.sekil, aciklama: ac, kg: 0, tl: 0, yon: "" };
+      s.satir++;
+      if (!r.curuk) { s.adet++; }
+      if (r.avansTL !== null) { k.tl = r.avansTL; s.avansTL += y(k.tl); s.avans.unshift(k); }
+      else if (r.satinKg !== null) {
+        k.kg = r.satinKg; k.tl = r.alimTL || 0; s.odeme.unshift(k);
+        if (r.curuk) { s.odemeCurukKg += y(k.kg); } else { s.odemeKg += y(k.kg); s.odemeTL += y(k.tl); }
+      } else if (r.teslimKg !== null) {
+        k.kg = r.teslimKg; s.emanet.unshift(k);
+        if (r.curuk) { s.emanetCurukKg += y(k.kg); } else { s.emanetKg += y(k.kg); }
+      } else if (r.giderTuru !== "") {
+        k.ad = r.giderTuru; k.tur = ""; k.tl = r.giderTL || 0; s.gider.unshift(k);
+        if (r.sekil === ODEME_AD.kart) { s.kartTL += y(k.tl); } else { s.giderTL += y(k.tl); }
+      } else {
+        k.kg = r.stokKg || 0;
+        k.tl = r.tahsilTL || r.kasaGirisTL || r.kasaCikisTL || r.cekTL || 0;
+        s.diger.unshift(k);
+      }
+    });
+    ["avansTL", "odemeKg", "odemeTL", "emanetKg", "giderTL", "kartTL", "odemeCurukKg", "emanetCurukKg"].forEach(function (a) { s[a] /= 100; });
+    return s;
+  }
+  // Gider türü listesi [[ad, başlık], ...] -> aramaya göre başlıklı gruplar: [{ baslik, adlar }]. ara: norm'lanmış metin; ad ya da başlıkta aranır.
+  function giderGruplari(turler, ara) {
+    var g = [], sira = {};
+    (turler || []).forEach(function (x) {
+      if (ara && norm(x[0]).indexOf(ara) < 0 && norm(x[1]).indexOf(ara) < 0) { return; }
+      if (!sira.hasOwnProperty(x[1])) { sira[x[1]] = g.length; g.push({ baslik: x[1], adlar: [] }); }
+      g[sira[x[1]]].adlar.push(x[0]);
+    });
+    return g;
+  }
   /* SAF-BITIS */
 
   /* ---------- Özeti güvenli biçime getir ---------- */
@@ -1336,7 +1595,10 @@ a.dugme-duz { text-decoration: none; }
       ekstreSutun: Array.isArray(o.ekstreSutun) ? o.ekstreSutun.map(yazi) : null,
       ekstresiz: o.ekstresiz === true,   // true: saklıdan geldi, ekstre bellekte yok
       firmaAdres: yazi(o.firmaAdres),
-      firmaTelefon: yazi(o.firmaTelefon)
+      firmaTelefon: yazi(o.firmaTelefon),
+      gunluk: gunlukDuzelt(o.gunluk),   // null: eski program ya da saklıdan gelen özet
+      // null: program telefondan gider kabul etmiyor (eski sürüm) -> Gider seçeneği gösterilmez
+      giderTurleri: Array.isArray(o.giderTurleri) ? o.giderTurleri.filter(function (g) { return Array.isArray(g) && yazi(g[0]).trim() !== ""; }).map(function (g) { return [yazi(g[0]), yazi(g[1])]; }) : null
     };
     var dl =Array.isArray(o.depolar) ? o.depolar : [];
     dl.forEach(function (d) {
@@ -1513,8 +1775,29 @@ a.dugme-duz { text-decoration: none; }
       ],
       gizliDepo: 1,
       bugun: { alisKg: 6870 },
+      giderTurleri: [["Akaryakıt", "Araç"], ["Araç bakım-onarım", "Araç"], ["Maaş/ücret", "Personel"], ["Yemek ve yol", "Personel"], ["Nakliye", "Fındık işi"],
+        ["Hamaliye (yükleme-boşaltma)", "Fındık işi"], ["Kira", "İşyeri"], ["Elektrik", "İşyeri"], ["Diğer", "Diğer"]],
+      gunluk: ornekGunluk(),
       musteriler: ml
     };
+  }
+
+  function ornekGunluk() {
+    function s(saat, tur, kisi, d, sekil, aciklama, curuk, gt, gtl) {
+      var x = [isoGun(0), saat, tur, kisi];
+      GUNLUK_SUTUN.slice(4, 14).forEach(function (a) { x.push(d[a] === undefined ? null : d[a]); });
+      return x.concat([sekil || "", aciklama || "", curuk ? 1 : 0, gt || null, gtl || null]);
+    }
+    return { bas: isoGun(29), sutun: GUNLUK_SUTUN, satirlar: [
+      s("08:40", "Depo girişi", "Hatice Yıldırım", { teslimKg: 1850 }),
+      s("09:05", "Depo girişi", "Kartsız Kişi", { teslimKg: 640 }),
+      s("09:30", "Avans verildi", "Cemile Uzun", { avansTL: 10000 }, "Havale", "Makbuz 128"),
+      s("10:15", "Kasa çıkışı", "", { kasaCikisTL: 2450 }, "Nakit", "Kamyonet", 0, "Akaryakıt", 2450),
+      s("11:20", "Fındık bedeli ödendi", "Ayşe Gül Polat", { satinKg: 123, odemeTL: 35055, alimTL: 35055 }, "Nakit", "Makbuz 41  Fiyat 285,00"),
+      s("13:10", "Kasa çıkışı", "", {}, "K. Kartı", "", 0, "Yemek ve yol", 780),
+      s("14:25", "Avans tahsil", "Fatma Ergin", { tahsilTL: 5000 }, "Nakit"),
+      s("15:40", "Stok çıkışı", "Örnek Fabrika", { stokKg: 3000 })
+    ] };
   }
 
   /* ---------- Durum ---------- */
@@ -1532,6 +1815,8 @@ a.dugme-duz { text-decoration: none; }
 
   function ozet() { return kayit ? kayit.ozet : null; }
 
+  function ekranAdi(firma) { return !demo && MARKA.ekranAdi ? MARKA.ekranAdi : firma; }
+
   /* ---------- Çizim: bilgi bloğu ---------- */
   function bilgiCiz() {
     var b = $("bilgi");
@@ -1543,14 +1828,9 @@ a.dugme-duz { text-decoration: none; }
       ekle(b, el("p", "not-kutu", "Program en son " + tarihMetni(d) + " tarihinde eşitleme yapmıştır; o tarihten sonra girilen kayıtlar burada görünmeyebilir."));
       sat++;
     }
-    if (d) {
-      var p = el("p", "esitleme num", "Son Eşitleme: " + tarihSaatMetni(d));
-      if (sat) { p.style.marginTop = "16px"; }
-      ekle(b, p);
-      sat++;
-    }
+    $("esitleme").textContent = d ? "Son eşitleme: " + tarihSaatMetni(d) : "";
+    $("esit-satir").hidden = false;
     b.hidden = sat === 0;
-    if (sat) { b.style.marginBottom = "16px"; }
   }
 
   /* ---------- Çizim: Özet ---------- */
@@ -1575,56 +1855,49 @@ a.dugme-duz { text-decoration: none; }
       ekle(s, el("p", "bos", m));
       return;
     }
-    if (oz.firma) { ekle(s, el("h2", "baslik-2", oz.firma)); }
-    var fp = el("p");
-    if (oz.fiyat === null) { ekle(fp, el("span", "fiyat-hap yok", "Fiyat girilmemiştir.")); }
-    else { ekle(fp, el("span", "fiyat-hap num", "Günlük fiyat: " + tl(oz.fiyat) + "/kg")); }
-    ekle(s, fp);
+    var ust = el("div", "o-ust");
+    if (oz.firma) { ekle(ust, el("h2", "o-firma", ekranAdi(oz.firma))); }
+    if (oz.fiyat === null) { ekle(ust, el("span", "fiyat-hap yok", "Fiyat girilmemiştir.")); }
+    else { ekle(ust, el("span", "fiyat-hap num", "Günlük fiyat: " + tl(oz.fiyat) + "/kg")); }
+    ekle(s, ust);
 
-    var k1 = el("div", "kart kasa");
-    ekle(k1, el("p", "etiket", "Kasa (nakit)"), el("p", "buyuk num", tl(oz.kasa.nakit)));
-    ekle(s, k1);
-    var k2 = el("div", "kart kasa");
-    ekle(k2, el("p", "etiket", "Kasa (banka)"), el("p", "buyuk num", tl(oz.kasa.banka)));
-    ekle(s, k2);
+    var kasa = el("div", "kart kasa");
+    [["Kasa (nakit)", oz.kasa.nakit], ["Kasa (banka)", oz.kasa.banka]].forEach(function (k) {
+      var h = el("div", "kasa-hucre");
+      ekle(h, el("p", "etiket", k[0]), el("p", "buyuk num", tl(k[1])));
+      ekle(kasa, h);
+    });
+    ekle(s, kasa);
 
-    var kg1 = el("a", "kart kart-link");
-    kg1.href = "#gunluk";
-    var ulg = el("ul", "defter");
-    satirEkle(ulg, "Günlük hareketler", oz.ekstresiz ? "Görüntüle" : gunlukListe(oz.musteriler, bugunIso()).adet + " işlem", oz.ekstresiz ? "" : "Bugün");
-    ekle(kg1, ulg);
-    ekle(s, kg1);
-
-    var gorunen = oz.depolar.filter(function (d) { return !(d.saglamKg === 0 && d.curukKg === 0); });
-    var kd = el("a", "kart kart-link");
-    kd.href = "#depolar";
-    var ul = el("ul", "defter");
-    if (gorunen.length === 0) {
-      ekle(ul, ekle(el("li"), el("span", "etiket", "Depolarda kayıtlı fındık bulunmamaktadır.")));
-    } else {
-      gorunen.forEach(function (d) {
-        satirEkle(ul, d.ad || ("Depo " + d.no), kg(d.saglamKg) + " sağlam", d.curukKg !== 0 ? kg(d.curukKg) + " çürük" : "");
-      });
-    }
-    ekle(kd, ul);
-    ekle(s, kd);
-
+    ozetGrup(s, "Bugün", "#gunluk", function (ul) {
+      satirEkle(ul, "Günlük hareketler", oz.ekstresiz ? "Görüntüle" : gununListesi(oz, bugunIso()).adet + " işlem", "");
+      satirEkle(ul, "Alış", kg(oz.alisKg), "");
+    });
     // Bilgisayar ana sayfasıyla aynı hesap: kg bakiyesi müşteri müşteri; artılar emanet, eksiler avans fındık; avans TL toplamı
     var top = bakiyeToplam(oz.musteriler);
-    var ke = el("a", "kart kart-link");
-    ke.href = "#musteriler";
-    var ul3 = el("ul", "defter");
-    satirEkle(ul3, "Emanet alınan fındık", kg(top.emanetKg), "");
-    satirEkle(ul3, "Avans verilen fındık", kg(top.avansKg), "");
-    satirEkle(ul3, "Avans verilen TL", tl(top.avansTL), "");
-    ekle(ke, ul3);
-    ekle(s, ke);
-
-    var ka = el("div", "kart");
-    var ul2 = el("ul", "defter");
-    satirEkle(ul2, "Bugünkü alış", kg(oz.alisKg), "");
-    ekle(ka, ul2);
-    ekle(s, ka);
+    ozetGrup(s, "Müşteriler", "#musteriler", function (ul) {
+      satirEkle(ul, "Emanet alınan fındık", kg(top.emanetKg), "");
+      satirEkle(ul, "Avans verilen fındık", kg(top.avansKg), "");
+      satirEkle(ul, "Avans verilen TL", tl(top.avansTL), "");
+    });
+    var gorunen = oz.depolar.filter(function (d) { return !(d.saglamKg === 0 && d.curukKg === 0); });
+    ozetGrup(s, "Depolar", "#depolar", function (ul) {
+      if (gorunen.length === 0) { ekle(ul, ekle(el("li"), el("span", "etiket", "Depolarda kayıtlı fındık bulunmamaktadır."))); }
+      gorunen.forEach(function (d) {
+        // Yalnız çürük bulunan depoda "0 kg sağlam" yazılmaz
+        if (d.saglamKg === 0) { satirEkle(ul, d.ad || ("Depo " + d.no), kg(d.curukKg), "çürük"); }
+        else { satirEkle(ul, d.ad || ("Depo " + d.no), kg(d.saglamKg), d.curukKg !== 0 ? kg(d.curukKg) + " çürük" : ""); }
+      });
+    });
+  }
+  // Başlıklı özet grubu: başlık kartın dışında, kartın tamamı ilgili ekrana götürür
+  function ozetGrup(ata, baslik, adres, doldur) {
+    var g = el("section", "o-grup");
+    ekle(g, el("h3", "o-baslik", baslik));
+    var a = el("a", "kart kart-link"), ul = el("ul", "defter");
+    a.href = adres;
+    doldur(ul);
+    ekle(a, ul); ekle(g, a); ekle(ata, g);
   }
 
   /* ---------- Çizim: Günlük Hareketler ---------- */
@@ -1650,7 +1923,7 @@ a.dugme-duz { text-decoration: none; }
       var li = el("li");
       var sol = el("div");
       ekle(sol, el("p", "h-a", k.ad));
-      var alt = solEk(k).concat([k.sekil, k.makbuz ? "Makbuz " + k.makbuz : ""]).filter(function (x) { return x !== ""; }).join(" · ");
+      var alt = solEk(k).concat([k.sekil]).filter(function (x) { return x !== ""; }).join(" · ");
       if (alt !== "") { ekle(sol, el("p", "h-t num", alt)); }
       if (k.aciklama !== "") { ekle(sol, el("p", "h-t", k.aciklama)); }
       var sag = el("div", "h-v num");
@@ -1660,6 +1933,11 @@ a.dugme-duz { text-decoration: none; }
     });
     ekle(kart, ul);
     ekle(ata, kart);
+  }
+  // Program tam listeyi gönderdiyse o; değilse (eski program ya da 30 günden eski tarih) yalnız kartlı müşterilerin ekstresinden
+  function gununListesi(oz, gun) {
+    if (oz.gunluk && gun >= oz.gunluk.bas) { var t = gunlukTam(oz.gunluk, gun); t.tam = true; return t; }
+    return gunlukListe(oz.musteriler, gun);
   }
   function gunlukCiz() {
     var bugun = bugunIso();
@@ -1680,9 +1958,10 @@ a.dugme-duz { text-decoration: none; }
       ekle(s, el("p", "bos", m));
       return;
     }
-    var l = gunlukListe(oz.musteriler, gun);
+    var l = gununListesi(oz, gun);
     var p = gun.split("-");
     b.textContent = GUN_ADI[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + (gun === bugun ? " (bugün)" : "") + " · " + l.adet + " işlem";
+    if (l.tam) { gunlukTamCiz(s, l); return; }
     if (l.adet === 0) { ekle(s, el("p", "bos", "Bu tarihte müşteri hareketi bulunmamaktadır.")); }
     function fiyat(k) { return k.fiyat ? "Fiyat " + tl(k.fiyat) : ""; }
     gunlukBolum(s, "Verilen avans", l.avans, tl(l.avansTL), "", function (k) { return [tl(k.tl)]; }, function () { return []; });
@@ -1695,7 +1974,21 @@ a.dugme-duz { text-decoration: none; }
       if (k.kg !== 0) { x.push(kg(k.kg)); }
       return x;
     }, function (k) { return [k.tur]; });
-    ekle(s, el("p", "bos", "Yalnız kartı olan müşterilerin hareketleri gösterilir. Kartsız fındık alışları ile kasa, çek, stok çıkışı ve çürük fındık kayıtları bilgisayardaki Günlük Hareketler sayfasındadır."));
+    ekle(s, el("p", "bos", oz.gunluk ? "30 günden eski tarihlerde yalnız kartı olan müşterilerin hareketleri gösterilir; tamamı bilgisayardaki Günlük Hareketler sayfasındadır." : "Yalnız kartı olan müşterilerin hareketleri gösterilir. Kartsız fındık alışları ile kasa, çek, stok çıkışı ve çürük fındık kayıtları bilgisayardaki Günlük Hareketler sayfasındadır."));
+  }
+
+  function gunlukTamCiz(s, l) {
+    if (l.satir === 0) { ekle(s, el("p", "bos", "Bu tarihte hareket bulunmamaktadır.")); return; }
+    function saat(k) { return [k.saat]; }
+    function turlu(k) { return [k.saat, k.tur]; }
+    function curuk(x) { return x > 0 ? "ayrıca " + kg(x) + " çürük" : ""; }
+    gunlukBolum(s, "Verilen avans", l.avans, tl(l.avansTL), "", function (k) { return [tl(k.tl)]; }, saat);
+    gunlukBolum(s, "Fındık ödemesi", l.odeme, tl(l.odemeTL), [kg(l.odemeKg), curuk(l.odemeCurukKg)].filter(Boolean).join(" · "), function (k) { return [tl(k.tl), kg(k.kg)]; }, saat);
+    gunlukBolum(s, "Emanete alınan fındık", l.emanet, kg(l.emanetKg), curuk(l.emanetCurukKg), function (k) { return [kg(k.kg)]; }, saat);
+    gunlukBolum(s, "Giderler", l.gider, tl(l.giderTL), l.kartTL > 0 ? "ayrıca " + tl(l.kartTL) + " K. Kartı" : "", function (k) { return [tl(k.tl)]; }, saat);
+    gunlukBolum(s, "Diğer işlemler", l.diger, "", "", function (k) {
+      return [k.tl !== 0 ? tl(k.tl) : "", k.kg !== 0 ? kg(k.kg) : ""].filter(Boolean);
+    }, turlu);
   }
 
   /* ---------- Çizim: Depolar ---------- */
@@ -1787,8 +2080,8 @@ a.dugme-duz { text-decoration: none; }
     return (m.durum === "fiyatsiz" || m.netTL === null) ? "-" : tl(m.netTL);
   }
   function altParcalar(m) {
-    var p = ["Avans " + tl(m.avansTL), "Emanet " + kg(m.emanetKg)];
-    if (m.curukKg !== 0) { p.push("Çürük " + kg(m.curukKg)); }
+    var p = [["Avans", tl(m.avansTL)], ["Emanet", kg(m.emanetKg)]];
+    if (m.curukKg !== 0) { p.push(["Çürük", kg(m.curukKg)]); }
     return p;
   }
   function musteriBul(id) {
@@ -1820,15 +2113,18 @@ a.dugme-duz { text-decoration: none; }
       var b = el("button", "m-satir");
       b.type = "button";
       var sol = el("span", "m-sol");
-      var alt = el("span", "m-koy num");
-      altParcalar(m).forEach(function (p, i) {
-        if (i > 0) { alt.appendChild(document.createTextNode(" · ")); }
-        alt.appendChild(el("span", "bolunmez", p));
+      ekle(sol, el("span", "m-ad", m.ad));
+      var alt = el("span", "m-alt num");
+      altParcalar(m).forEach(function (p) {
+        var h = el("span", "m-hucre");
+        ekle(h, el("small", null, p[0]), el("span", null, p[1]));
+        ekle(alt, h);
       });
-      ekle(sol, el("span", "m-ad", m.ad), alt);
       var sag = el("span", "m-sag");
       ekle(sag, el("span", "m-net num", netMetni(m)), hapYap(m.durum));
-      ekle(b, sol, sag);
+      var ustu = el("span", "m-ust");
+      ekle(ustu, sol, sag);
+      ekle(b, ustu, alt);
       b.addEventListener("click", function () { musteriAc(m.id); });
       ekle(li, b);
       ekle(ul, li);
@@ -2246,7 +2542,7 @@ a.dugme-duz { text-decoration: none; }
   }
   function ayarlarCiz() {
     var adres;
-    $("a-firma").textContent = kayit && kayit.ozet && kayit.ozet.firma ? kayit.ozet.firma : MARKA.ad;
+    $("a-firma").textContent = kayit && kayit.ozet && kayit.ozet.firma ? ekranAdi(kayit.ozet.firma) : MARKA.ad;
     $("a-bekleyen-kart").hidden = !sekmeGorunur("bekleyen", yetki, gonderilmemisSayisi() > 0);
     $("a-rozet").textContent = demo ? "Örnek" : (cevrimdisi ? "Çevrimdışı" : "Bağlı");
     var zd = kayit ? yerelTarih(kayit.cekildi) : null;
@@ -2293,8 +2589,9 @@ a.dugme-duz { text-decoration: none; }
     $("alt").hidden = mod !== "ana";
     $("nav-kayit").parentNode.hidden = !sekmeGorunur("kayit", yetki);
     $("nav-bekleyenler").parentNode.hidden = !sekmeGorunur("bekleyen", yetki, gonderilmemisSayisi() > 0);
-    $("alt").querySelector("ul").className = ($("nav-kayit").parentNode.hidden && $("nav-bekleyenler").parentNode.hidden) ? "dort" : ($("nav-kayit").parentNode.hidden ? "bes" : "");
+    $("alt").querySelector("ul").className = ($("nav-kayit").parentNode.hidden && $("nav-bekleyenler").parentNode.hidden) ? "uc" : ($("nav-kayit").parentNode.hidden ? "dort" : "");
     $("yenile").hidden = !(mod === "ana" && !demo);
+    $("nav-ayarlar").hidden = mod !== "ana";
     $("serit-ornek").hidden = !(mod === "ana" && demo);
 
     var off = $("serit-cevrimdisi");
@@ -2319,6 +2616,7 @@ a.dugme-duz { text-decoration: none; }
     else if (mod === "kapali") { baslik = "Bağlantı"; }
     else { baslik = "Bağlantı Kurulumu"; }
     $("baslik").textContent = baslik;
+    $("ana").classList.toggle("g-kayit", mod === "ana" && gv === "kayit");
 
     if (mod === "ana") {
       bilgiCiz();
@@ -2331,6 +2629,7 @@ a.dugme-duz { text-decoration: none; }
       else { ayarlarCiz(); }
     } else {
       $("bilgi").hidden = true;
+      $("esit-satir").hidden = true;
     }
     if (sonGorunum !== gv + mod) { $("ana").scrollTop = 0; sonGorunum = gv + mod; }
     yenileDurumu();
@@ -2468,6 +2767,8 @@ a.dugme-duz { text-decoration: none; }
   var islemMesgul = "";        // geri alma isteği süren kaydın no'su
   var bekleyenMesaj = null;    // { tur: "olumlu" | "hata", metin }
   var fTur = "", fOdeme = "nakit", fMusteri = null, fOnay = null, fMesaj = null;
+  var fGider = "";             // seçili gider türünün adı (yalnız fTur === "gider")
+  var fFiyatDokunuldu = false; // fiyat kutusunu kullanıcı değiştirdi mi (değiştirmediyse günün fiyatı kendiliğinden gelir)
   var fKaynak = "";            // fındık bedelinde kullanıcının en son yazdığı kutu: "kg" | "tutar" | ""
   var fOnayEk = "";            // onay kutusuna eklenen fiyat/kg/tutar satırı
   var fTarihDokunuldu = false; // kullanıcı tarih alanını kendisi değiştirdi mi (değiştirmediyse bugüne güncel tutulur)
@@ -2475,7 +2776,7 @@ a.dugme-duz { text-decoration: none; }
   function sunucuKaydiDuzelt(k) {
     if (!k || typeof k !== "object" || typeof k.no !== "string" || k.no === "") { return null; }
     return { no: k.no, tur: yazi(k.tur), musteriId: say(k.musteriId), musteriAd: yazi(k.musteriAd), tutar: say(k.tutar), odeme: yazi(k.odeme),
-      tarih: yazi(k.tarih), aciklama: yazi(k.aciklama), kg: say(k.kg), durum: yazi(k.durum), zaman: yazi(k.zaman), not: yazi(k.not) };
+      tarih: yazi(k.tarih), aciklama: yazi(k.aciklama), kg: say(k.kg), fiyat: say(k.fiyat), giderTuru: yazi(k.giderTuru), durum: yazi(k.durum), zaman: yazi(k.zaman), not: yazi(k.not) };
   }
   // Saklamadaki güncel kuyruk (bozuk ya da yoksa boş dizi)
   function kuyrukOku() {
@@ -2661,47 +2962,78 @@ a.dugme-duz { text-decoration: none; }
   function hatalariTemizle() {
     alanHata("f-tur-hata", ""); alanHata("f-musteri-hata", "", "f-ara"); alanHata("f-tutar-hata", "", "f-tutar");
     alanHata("f-kg-hata", "", "f-kg"); alanHata("f-tarih-hata", "", "f-tarih"); alanHata("f-aciklama-hata", "", "f-aciklama");
+    alanHata("f-fiyat-hata", "", "f-fiyat");
   }
   function secenekDugmeleri(grupId, nitelik, deger) {
     var d = $(grupId).querySelectorAll("button");
     for (var i = 0; i < d.length; i++) { d[i].setAttribute("aria-pressed", d[i].getAttribute(nitelik) === deger ? "true" : "false"); }
   }
+  // Kayıt ekranında bir seferde tek iş görünür: tür, müşteri, bilgiler, onay
+  function formAdim() {
+    var secili = fTur === "gider" ? fGider !== "" : fMusteri !== null;
+    $("f-alanlar").hidden = !!fOnay;
+    $("f-adim-tur").hidden = fTur !== "";
+    $("f-adim-bilgi").hidden = fTur === "";
+    $("f-bilgi").hidden = !secili;
+    $("f-alt").hidden = !!fOnay || fTur === "" || !secili;
+    var b = fTur === "" ? null : $("f-tur-grup").querySelector('[data-tur="' + fTur + '"] b');
+    $("f-tur-ad").textContent = b ? b.textContent : "";
+  }
   function turSec(t) {
     fTur = t;
     secenekDugmeleri("f-tur-grup", "data-tur", t);
     $("f-kg-alan").hidden = t !== "bedel";
+    $("f-odeme-kart").hidden = t !== "gider";
+    $("f-odeme-grup").classList.toggle("uclu", t === "gider");
+    if (t !== "gider" && fOdeme === "kart") { odemeSec("nakit"); }
     alanHata("f-tur-hata", "");
     if (t === "bedel") {
       if (fKaynak === "" && $("f-tutar").value.trim() !== "" && $("f-kg").value.trim() === "") { fKaynak = "tutar"; }
     }
     bedelFiyatTarihe();
+    musteriSecimiCiz();
   }
   /* ---------- Fındık bedeli: fiyat / kg / tutar ---------- */
-  // Otomatik hesap yalnız seçili tarih bugünse ve özette günün fiyatı varsa yapılır (fiyat kutusu salt okunur, hep bu fiyat).
-  function bedelFiyat() {
+  // Kutudaki fiyat günün fiyatıyla gelir, kullanıcı değiştirebilir. Geçerli bir fiyat varken kg ve tutar birbirinden hesaplanır.
+  function sadeceGun(s) { return String(s || "").slice(0, 10); }
+  function gununFiyati() {
     var oz = ozet();
     if ($("f-tarih").value !== bugunIso() || !oz || typeof oz.fiyat !== "number" || !(oz.fiyat > 0)) { return null; }
+    if (sadeceGun(oz.uretildi) !== bugunIso()) { return null; }   // özet dünden kalmışsa fiyat da dünündür: bugünün fiyatı sayılmaz
     return oz.fiyat;
+  }
+  function bedelFiyat() {
+    var f = fiyatCoz($("f-fiyat").value);
+    return f > 0 ? f : null;
   }
   function bedelFiyatTarihe() {
     var bedel = fTur === "bedel";
-    var f = bedel ? bedelFiyat() : null;
-    var oto = f !== null;
-    $("f-fiyat-alan").hidden = !oto;
+    $("f-fiyat-alan").hidden = !bedel;
+    if (bedel && !fFiyatDokunuldu) {
+      var g = gununFiyati(), yeni = g === null ? "" : paraBicim(g);
+      if ($("f-fiyat").value !== yeni) {
+        $("f-fiyat").value = yeni;
+      }
+    }
+    fiyatDurumu();
+  }
+  // Fiyat kutusunun yanındaki not ve hesap. Fiyat kalkınca hesaplanmış kutu boşalır; fiyat gelince dolu olan tek kutu kaynak olur.
+  function fiyatDurumu() {
+    var bedel = fTur === "bedel", oto = bedel && bedelFiyat() !== null, g = gununFiyati();
     $("f-tutar-yardim").hidden = !oto;
     $("f-otomatik-yok").hidden = !bedel || oto;
-    if (!bedel) { return; }
-    var yeni = oto ? paraBicim(f) : "";
-    if ($("f-fiyat").value !== yeni) {
-      $("f-fiyat").value = yeni;
-      if (!oto && fKaynak !== "") { $(fKaynak === "kg" ? "f-tutar" : "f-kg").value = ""; } // eski hesaplanan değer kalmasın
+    if (bedel && !oto && fKaynak !== "") { $(fKaynak === "kg" ? "f-tutar" : "f-kg").value = ""; fKaynak = ""; }
+    if (oto && fKaynak === "") {
+      var kgVar = $("f-kg").value.trim() !== "", tutarVar = $("f-tutar").value.trim() !== "";
+      if (kgVar !== tutarVar) { fKaynak = kgVar ? "kg" : "tutar"; }
     }
-    if (!oto) { fKaynak = ""; } else { bedelYenile(); }
+    $("f-fiyat-not").textContent = g === null ? ($("f-tarih").value === bugunIso() ? "Bugünün fiyatı gelmedi" : "") : (bedelFiyat() === g ? "Günün fiyatı" : "Günün fiyatı: " + paraBicim(g));
+    if (oto) { bedelYenile(); }
   }
   // Son yazılan kutu (kg ya da tutar) kaynaktır; diğeri fiyatla hesaplanıp yazılır
   function bedelYenile() {
     if (fTur !== "bedel" || fKaynak === "") { return; }
-    var fiyat = fiyatCoz($("f-fiyat").value);
+    var fiyat = bedelFiyat();
     if (fiyat === null) { return; }
     var kaynakKutu = $(fKaynak === "kg" ? "f-kg" : "f-tutar"), hedefKutu = $(fKaynak === "kg" ? "f-tutar" : "f-kg");
     var kgd = kgCoz($("f-kg").value), td = tutarCoz($("f-tutar").value);
@@ -2725,10 +3057,11 @@ a.dugme-duz { text-decoration: none; }
   function odemeSec(o) {
     fOdeme = o;
     secenekDugmeleri("f-odeme-grup", "data-odeme", o);
+    $("f-kart-not").hidden = o !== "kart";
   }
   function formSifirla() {
     fOnay = null;
-    fMusteri = null;
+    fMusteri = null; fGider = ""; fFiyatDokunuldu = false;
     turSec("");
     odemeSec("nakit");
     $("f-ara").value = ""; $("f-tutar").value = ""; $("f-kg").value = ""; $("f-aciklama").value = ""; $("f-fiyat").value = "";
@@ -2751,14 +3084,51 @@ a.dugme-duz { text-decoration: none; }
     $("f-alanlar").disabled = false;
     $("f-onayla").disabled = false;
     $("f-vazgec").disabled = false;
+    formAdim();
+  }
+  function giderAcik() { var oz = ozet(); return !!(oz && oz.giderTurleri && oz.giderTurleri.length > 0); }
+  function giderSecimiCiz() {
+    var oz = ozet(), turler = oz && oz.giderTurleri ? oz.giderTurleri : [];
+    var bul = turler.filter(function (x) { return x[0] === fGider; })[0];
+    if (!bul) { fGider = ""; }
+    $("f-secili").hidden = !bul;
+    $("f-arama").hidden = !!bul;
+    formAdim();
+    if (bul) { $("f-secili-ad").textContent = bul[0]; $("f-secili-alt").textContent = bul[1]; return; }
+    var ul = $("f-musteri-liste"), g = giderGruplari(turler, norm($("f-ara").value.trim()));
+    temizle(ul);
+    if (g.length === 0) { ekle(ul, el("li", "bos", "Bu aramayla eşleşen gider türü bulunmamaktadır. Yeni tür bilgisayardan eklenir.")); return; }
+    g.forEach(function (x) {
+      ekle(ul, el("li", "t-baslik", x.baslik));
+      x.adlar.forEach(function (ad) {
+        var li = el("li"), b = el("button", null, ad);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          fGider = ad;
+          alanHata("f-musteri-hata", "", "f-ara");
+          giderSecimiCiz();
+          $("ana").scrollTop = 0;
+          $("f-tutar").focus();
+        });
+        ekle(ul, ekle(li, b));
+      });
+    });
   }
   function musteriSecimiCiz() {
+    $("f-musteri-etiket").textContent = fTur === "gider" ? "Gider türü" : "Müşteri";
+    $("f-ara").placeholder = fTur === "gider" ? "Örnek: akaryakıt, kira" : "Adın herhangi bir bölümünü yazınız";
+    if (fTur === "gider") { giderSecimiCiz(); return; }
     var oz = ozet();
     var secili = fMusteri !== null ? musteriBul(fMusteri) : null;
     if (fMusteri !== null && !secili) { fMusteri = null; }
     $("f-secili").hidden = !secili;
     $("f-arama").hidden = !!secili;
-    if (secili) { $("f-secili-ad").textContent = secili.ad; return; }
+    formAdim();
+    if (secili) {
+      $("f-secili-ad").textContent = secili.ad;
+      $("f-secili-alt").textContent = altParcalar(secili).map(function (x) { return (x[0] + " " + x[1]).replace(/ /g, "\u00a0"); }).join(" · ");
+      return;
+    }
     var ul = $("f-musteri-liste");
     temizle(ul);
     if (!oz) { ekle(ul, el("li", "bos", "Müşteri listesi henüz alınamamıştır.")); return; }
@@ -2773,7 +3143,8 @@ a.dugme-duz { text-decoration: none; }
         fMusteri = m.id;
         alanHata("f-musteri-hata", "", "f-ara");
         musteriSecimiCiz();
-        $("f-tutar").focus();
+        $("ana").scrollTop = 0;
+        $(fTur === "bedel" && bedelFiyat() !== null ? "f-kg" : "f-tutar").focus();
       });
       ekle(li, b);
       ekle(ul, li);
@@ -2784,6 +3155,8 @@ a.dugme-duz { text-decoration: none; }
   function kayitCiz() {
     tarihiYenile();
     $("f-tarih").max = bugunIso();
+    $("f-tur-gider").hidden = !giderAcik();
+    if (fTur === "gider" && !fOnay && !giderAcik()) { turSec(""); }
     bedelFiyatTarihe();
     musteriSecimiCiz();
     var m = $("f-mesaj");
@@ -2805,14 +3178,15 @@ a.dugme-duz { text-decoration: none; }
     var tarih = $("f-tarih").value;
     var aciklama = $("f-aciklama").value.trim();
     if (!fTur) { hata("f-tur-hata", "Kayıt türünü seçiniz."); }
-    if (!sec) { hata("f-musteri-hata", "Müşteriyi seçiniz.", "f-ara"); }
+    if (fTur === "gider") { if (fGider === "") { hata("f-musteri-hata", "Gider türünü seçiniz.", "f-ara"); } }
+    else if (!sec) { hata("f-musteri-hata", "Müşteriyi seçiniz.", "f-ara"); }
     else if (idSayi === null) { hata("f-musteri-hata", "Bu müşteri için kayıt gönderilememektedir. Müşteri bilgisi eksiktir.", "f-ara"); }
     if ($("f-tutar").value.trim() === "") { hata("f-tutar-hata", "Tutarı giriniz.", "f-tutar"); }
     else if (tutar === null) { hata("f-tutar-hata", "Tutar geçerli değildir. Binlik ayırıcı için nokta, kuruş için virgül kullanınız (örnek: 25.000,50).", "f-tutar"); }
     if (fTur === "bedel" && kgm === null) { hata("f-kg-hata", "Kilogram geçerli değildir. Örnek: 1.250,5 (en çok iki ondalık).", "f-kg"); }
-    // Fiyat salt okunur: otomatik hesap kipinde kutudaki (görünen) günün fiyatı, değilse 0
-    var fiyat = 0;
-    if (fTur === "bedel" && bedelFiyat() !== null) { fiyat = fiyatCoz($("f-fiyat").value) || 0; }
+    // Fiyat boş olabilir (0: o günün fiyatını program kullanır); doluysa geçerli olmalı
+    var fiyat = fTur === "bedel" ? (bedelFiyat() || 0) : 0;
+    if (fTur === "bedel" && fiyat === 0 && $("f-fiyat").value.trim() !== "") { hata("f-fiyat-hata", "Fiyat geçerli değildir. Örnek: 285,50 (en çok iki ondalık).", "f-fiyat"); }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih)) { hata("f-tarih-hata", "Tarihi seçiniz.", "f-tarih"); }
     else if (tarih > bugunIso()) { hata("f-tarih-hata", "Tarih bugünden ileri olamaz.", "f-tarih"); }
     if (aciklama.length > 200) { hata("f-aciklama-hata", "Açıklama en çok 200 karakter olabilir.", "f-aciklama"); }
@@ -2822,17 +3196,23 @@ a.dugme-duz { text-decoration: none; }
       if (odak && odak.focus) { odak.focus(); }
       return null;
     }
-    var t = { tur: fTur, musteriId: idSayi, musteriAd: sec.ad.slice(0, 100), tutar: tutar, odeme: fOdeme, tarih: tarih, aciklama: aciklama };
+    var t = { tur: fTur, musteriId: sec ? idSayi : 0, musteriAd: sec ? sec.ad.slice(0, 100) : "", tutar: tutar, odeme: fOdeme, tarih: tarih, aciklama: aciklama };
     fOnayEk = "";
+    if (fTur === "gider") { t.musteriId = 0; t.musteriAd = ""; t.giderTuru = fGider.slice(0, 100); }
     if (fTur === "bedel") {
-      var kaynak = (kgm > 0 && tutar > 0) ? fKaynak : "";
-      var g = bedelGonderim(kaynak, kgm, tutar, fiyat);
+      var kaynak = fiyat > 0 ? fKaynak : "";
+      // Fiyat sonradan yazıldı, iki kutu da elle doluydu: üçü tutmuyorsa hangisinin doğru olduğu bilinemez
+      if (fiyat > 0 && kaynak === "" && kgm > 0 && bedelHesapla("kg", kgm, tutar, fiyat).tutar !== tutar && bedelHesapla("tutar", kgm, tutar, fiyat).kg !== kgm) {
+        alanHata("f-fiyat-hata", "Kilogram, fiyat ve tutar birbirini tutmuyor. Kilogramı ya da tutarı siliniz.", "f-fiyat"); $("f-fiyat").focus(); return null;
+      }
+      var g = bedelGonderim(kaynak, kgm, tutar, fiyat, fiyat !== gununFiyati());
       if (g.hata === "tutar") { alanHata("f-kg-hata", "Hesaplanan tutar sıfırdan büyük olmalıdır.", "f-kg"); $("f-kg").focus(); return null; }
       if (g.hata === "kg") { alanHata("f-tutar-hata", "Hesaplanan kilogram sıfırdan büyük olmalıdır. Tutarı ya da fiyatı kontrol ediniz.", "f-tutar"); $("f-tutar").focus(); return null; }
       t.tutar = g.tutar;
       if (g.kg > 0) { t.kg = g.kg; }
-      if (fiyat > 0 && kaynak !== "") {
-        fOnayEk = "Fiyat: " + paraBicim(fiyat) + " TL/kg · " + (kaynak === "tutar" ? "yaklaşık " : "") + kgBicim(g.hesapKg) + " kg · " + paraBicim(g.hesapTutar) + " TL";
+      if (fiyat > 0) { t.fiyat = fiyat; }
+      if (fiyat > 0) {
+        fOnayEk = "Fiyat: " + paraBicim(fiyat) + " TL/kg · " + kgBicim(g.hesapKg) + " kg · " + paraBicim(g.hesapTutar) + " TL";
       }
     }
     return t;
@@ -2843,6 +3223,8 @@ a.dugme-duz { text-decoration: none; }
     $("f-alanlar").disabled = true;
     $("f-gonder").hidden = true;
     $("f-onay").hidden = false;
+    formAdim();
+    $("ana").scrollTop = 0;
     $("f-onayla").disabled = false;
     $("f-vazgec").disabled = false;
     var p = $("f-onay-metin");
@@ -2866,6 +3248,8 @@ a.dugme-duz { text-decoration: none; }
       no: yeniNo(), tur: t.tur, musteriId: t.musteriId, musteriAd: t.musteriAd, tutar: t.tutar, odeme: t.odeme, tarih: t.tarih,
       aciklama: t.aciklama, kg: t.kg || 0, durum: "gonderilmedi", olusturuldu: yerelIso(new Date())
     };
+    if (t.fiyat > 0) { item.fiyat = t.fiyat; }
+    if (t.tur === "gider") { item.giderTuru = t.giderTuru; }
     // Ağa çıkmadan önce telefona yazılır (saklamadaki güncel kuyruğa eklenerek); yazılamadıysa gönderilmez.
     var onceki = kuyruk;
     if (!kuyrukDegistir(function (tz) { return kuyrukEkle(tz, item); })) {
@@ -2902,12 +3286,13 @@ a.dugme-duz { text-decoration: none; }
   function bekleyenKartiCiz(k) {
     var kart = el("div", "k-kart");
     var ust = el("div", "k-ust");
-    ekle(ust, el("span", "k-ad", k.musteriAd), durumHapi(k.durum));
+    ekle(ust, el("span", "k-ad", k.tur === "gider" ? k.giderTuru : k.musteriAd), durumHapi(k.durum));
     ekle(kart, ust);
     ekle(kart, el("p", "k-tutar num", kayitOzetSatiri(k)));
     var d = yerelTarih(k.tarih);
-    var alt = (k.odeme === "havale" ? "Havale" : "Nakit") + " · " + (d ? tarihMetni(d) : k.tarih);
+    var alt = (ODEME_AD[k.odeme] || k.odeme) + " · " + (d ? tarihMetni(d) : k.tarih);
     if (k.tur === "bedel" && k.kg > 0) { alt += " · " + kg(k.kg); }
+    if (k.tur === "bedel" && k.fiyat > 0) { alt += " · " + tl(k.fiyat) + "/kg"; }
     ekle(kart, el("p", "k-alt num", alt));
     if (k.aciklama) { ekle(kart, el("p", "k-alt", k.aciklama)); }
     if (k.durum === "gonderilmedi") {
@@ -2957,9 +3342,11 @@ a.dugme-duz { text-decoration: none; }
     if (bekleyenMesaj) { ekle(s, el("p", kutuSinifi(bekleyenMesaj.tur), bekleyenMesaj.metin)); }
     var liste = birlesikListe();
     if (liste.length === 0) { ekle(s, el("p", "bos", "Kayıt bulunmamaktadır.")); return; }
-    var kart = el("div", "kart");
-    liste.forEach(function (k) { ekle(kart, bekleyenKartiCiz(k)); });
-    ekle(s, kart);
+    liste.forEach(function (k) {
+      var kart = el("div", "kart");
+      ekle(kart, bekleyenKartiCiz(k));
+      ekle(s, kart);
+    });
   }
 
   function kaydiSil(no) {
@@ -3142,8 +3529,9 @@ a.dugme-duz { text-decoration: none; }
   /* Yeni Kayıt formu */
   $("f-tur-grup").addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("button[data-tur]") : null;
-    if (b) { turSec(b.getAttribute("data-tur")); }
+    if (b) { fMesaj = null; $("f-mesaj").hidden = true; $("f-ara").value = ""; turSec(b.getAttribute("data-tur")); $("ana").scrollTop = 0; $("f-tur-geri").focus(); }
   });
+  $("f-tur-geri").addEventListener("click", function () { turSec(""); $("ana").scrollTop = 0; $("f-tur-grup").querySelector("button").focus(); });
   $("f-odeme-grup").addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("button[data-odeme]") : null;
     if (b) { odemeSec(b.getAttribute("data-odeme")); }
@@ -3151,10 +3539,13 @@ a.dugme-duz { text-decoration: none; }
   $("f-ara").addEventListener("input", musteriSecimiCiz);
   $("f-tarih").addEventListener("input", function () { fTarihDokunuldu = true; bedelFiyatTarihe(); });
   $("f-tarih").addEventListener("change", function () { fTarihDokunuldu = true; bedelFiyatTarihe(); });
+  $("f-fiyat").addEventListener("input", function () { fFiyatDokunuldu = true; alanHata("f-fiyat-hata", "", "f-fiyat"); fiyatDurumu(); });
+  // Kutu boş bırakıldıysa günün fiyatı geri gelir
+  $("f-fiyat").addEventListener("change", function () { if ($("f-fiyat").value.trim() === "") { fFiyatDokunuldu = false; bedelFiyatTarihe(); } });
   $("f-kg").addEventListener("input", function () { bedelKutuYazildi("kg"); });
   $("f-tutar").addEventListener("input", function () { bedelKutuYazildi("tutar"); });
   $("f-degistir").addEventListener("click", function () {
-    fMusteri = null;
+    if (fTur === "gider") { fGider = ""; } else { fMusteri = null; }
     $("f-ara").value = "";
     musteriSecimiCiz();
     $("f-ara").focus();
